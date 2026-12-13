@@ -36,11 +36,4 @@ oxideav-pixfmt = "0.1"
 # scribe 0.1.5 (#354), so the pixel pipeline lives downstream of scribe
 # from this round on.
 oxideav-raster = "0.1"
-# 0.1.5 dropped the pixel pipeline (`render_text`, `Composer`,
-# `RgbaBitmap` re-export) — `TextRenderer` now goes through the
-# vector path: `Shaper::shape_to_paths` + `oxideav-raster`.
-# Requirement stays at `"0.1"` so the workspace path override
-# (currently still tagged 0.1.4 pending the release-plz bump)
-# resolves locally; standalone CI against crates.io needs 0.1.5
-# published first.
-oxideav-scribe = "0.1"
+oxideav-scribe = ">=0.1.10, <0.3"
