@@ -1198,8 +1198,8 @@ mod tests {
         // A non-unit quaternion (2x identity scalar) still yields the
         // identity rotation after internal normalisation.
         let m = Mat4::from_quaternion([0.0, 0.0, 0.0, 2.0]);
-        for i in 0..16 {
-            assert!(approx(m.elements[i], Mat4::IDENTITY.elements[i]));
+        for (i, &element) in m.elements.iter().enumerate() {
+            assert!(approx(element, Mat4::IDENTITY.elements[i]));
         }
     }
 
@@ -1398,8 +1398,8 @@ mod tests {
         // Rotation transpose is its inverse.
         let r = Mat4::from_quaternion([0.0, FRAC_PI_4.sin(), 0.0, FRAC_PI_4.cos()]);
         let prod = r.mul(&r.transpose());
-        for i in 0..16 {
-            assert!(approx(prod.elements[i], Mat4::IDENTITY.elements[i]));
+        for (i, &element) in prod.elements.iter().enumerate() {
+            assert!(approx(element, Mat4::IDENTITY.elements[i]));
         }
     }
 
@@ -1442,11 +1442,11 @@ mod tests {
         .local_matrix();
         let inv = m.inverse().unwrap();
         let prod = m.mul(&inv);
-        for i in 0..16 {
+        for (i, &element) in prod.elements.iter().enumerate() {
             assert!(
-                approx(prod.elements[i], Mat4::IDENTITY.elements[i]),
+                approx(element, Mat4::IDENTITY.elements[i]),
                 "element {i}: {}",
-                prod.elements[i]
+                element
             );
         }
         // A point maps there and back.
