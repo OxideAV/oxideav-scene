@@ -1,4 +1,4 @@
-//! Vector → raster fallback for [`ObjectKind::Vector`] when the
+//! Vector → raster fallback for [`ObjectKind::Vector`](crate::object::ObjectKind::Vector) when the
 //! output target is a raster pipeline.
 //!
 //! Only compiled with the default-on `raster` feature. Disable it

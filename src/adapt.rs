@@ -9,14 +9,14 @@
 //!    PNG, …); the renderer converts them to the canvas format
 //!    before compositing. Use [`adapt_frame_to_canvas`] for that.
 //!
-//! 2. **Outbound** — when a [`SceneSink`] expects a different format
+//! 2. **Outbound** — when a [`SceneSink`](crate::source::SceneSink) expects a different format
 //!    than the scene produces. Wrap the source in
 //!    [`AdaptedSource`] — it intercepts each `pull()`, converts the
 //!    rendered frame to the sink's target format, and updates the
 //!    reported [`SourceFormat`] so `init()` tells the sink the
 //!    right thing.
 //!
-//! Both paths delegate to [`oxideav_pixfmt::convert`]. Canvases that
+//! Both paths delegate to [`fn@oxideav_pixfmt::convert`]. Canvases that
 //! don't declare a raster pixel format (e.g. [`Canvas::Vector`] for
 //! PDF pages) pass frames through unchanged — vector exports don't
 //! go through a raster conversion step.

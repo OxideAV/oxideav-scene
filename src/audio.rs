@@ -1,6 +1,6 @@
 //! Timeline-triggered audio cues.
 //!
-//! Audio is not positioned — there's one mix bus per [`Scene`].
+//! Audio is not positioned — there's one mix bus per [`Scene`](crate::scene::Scene).
 //! Each [`AudioCue`] has a trigger timestamp at which it starts
 //! playing. The renderer accumulates contributions from every live
 //! cue into the scene's output audio buffer.

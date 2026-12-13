@@ -308,7 +308,7 @@ impl SceneObject {
     ///   meaningless; the animated value is used verbatim.
     ///
     /// Variant mismatches between the base field type and the track's
-    /// [`KeyframeValue`] (e.g. an `Animation` on `Position` carrying a
+    /// [`KeyframeValue`](crate::animation::KeyframeValue) (e.g. an `Animation` on `Position` carrying a
     /// `Scalar`) are silently ignored — the base value passes
     /// through. Animation tracks targeting non-transform properties
     /// (`Opacity`, `Volume`, `EffectParam`, `Custom`) are likewise
@@ -386,7 +386,7 @@ impl SceneObject {
 /// Per-object resolved state at a single scene time. Produced by
 /// [`SceneObject::sample_at`] (and [`crate::Scene::sampled_at`]) so
 /// renderers consume a flat, animation-merged view of each visible
-/// object rather than threading [`Animation`](crate::animation::Animation)
+/// object rather than threading [`Animation`]
 /// evaluation through their own pipeline.
 ///
 /// The forwarded fields (`id`, `z_order`, `blend_mode`, `clip`) come

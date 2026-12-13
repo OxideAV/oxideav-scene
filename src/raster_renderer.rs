@@ -81,9 +81,9 @@
 //!
 //! # Coordinate system
 //!
-//! A [`Canvas::Raster`] is addressed in pixels, so scene-space units map
+//! A [`Canvas::Raster`](crate::object::Canvas::Raster) is addressed in pixels, so scene-space units map
 //! 1:1 to raster pixels — the built [`oxideav_core::VectorFrame`] carries
-//! no `view_box` and its root sits in pixel space. A [`Canvas::Vector`]
+//! no `view_box` and its root sits in pixel space. A [`Canvas::Vector`](crate::object::Canvas::Vector)
 //! canvas is rejected with [`Error::unsupported`]: vector canvases are
 //! for paged / PDF export, which consumes the `VectorFrame` directly
 //! rather than rasterising.
